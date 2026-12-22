@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Memórias dos Estádios • SeuTuba3D</title>
+<style>
+body{background:#101110;color:#fffcf4;display:grid;min-height:100svh;place-items:center;text-align:center;margin:0;font:17px system-ui}
+main{padding:24px}h1{font:italic 42px Georgia;color:#ffc362}a{display:block;color:#ffc362;padding:12px}small{letter-spacing:2px}
+</style>
+<main>
+<small>SEUTUBA3D</small><h1>Memórias dos Estádios</h1>
+<p id="msg" role="status">Escolha um estádio</p>
+<div id="options">
+<a href="santacruz.html">Arruda</a>
+<a href="nautico.html">Aflitos</a>
+<a href="sport.html">Ilha do Retiro</a>
+</div></main>
+<script>
+const routes=new Map([
+ ['arruda',['Arruda','santacruz.html','0.jpg']],
+ ['aflitos',['Aflitos','nautico.html','1.jpg']],
+ ['ilha-do-retiro',['Ilha do Retiro','sport.html','2.jpg']]
+])
+const key=new URLSearchParams(location.search).get('estadio')
+const base='https://memorias-dos-estadios-recife.bonnylyric35.chatgpt.site/'
+const options=document.querySelector('#options')
+if(routes.has(key)){
+ const [name,old,photo]=routes.get(key)
+ const main=base+key+'/'
+ const backup='https://abreusthiago.github.io/'+old
+ document.querySelector('#msg').textContent='Abrindo '+name+'…'
+ options.replaceChildren()
+ let done=false
+ const go=url=>{if(done)return;done=true;clearTimeout(timer);location.replace(url)}
+ const timer=setTimeout(()=>go(backup),8000)
+ for(const [label,url] of [['Abrir site da série',main],['Ouvir no GitHub',backup]]){
+  const a=document.createElement('a');a.href=url;a.textContent=label;a.onclick=()=>{done=true;clearTimeout(timer)};options.append(a)
+ }
+ const img=new Image()
+ img.onload=()=>go(main)
+ img.onerror=()=>go(backup)
+ img.src=base+photo+'?nfc='+Date.now()
+}else{
+ options.replaceChildren()
+ for(const [slug,[label]] of routes){
+  const a=document.createElement('a');a.href='?estadio='+slug;a.textContent=label;options.append(a)
+ }
+}
+</script>
+</html>
